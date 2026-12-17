@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Debt Prioritization Framework</title>
+    <!-- Tailwind CSS (CDN for rapid prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen font-sans">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                TD Prioritization Engine
+            </h1>
+            <p class="text-gray-400 text-sm hidden md:block">Context-Aware Technical Debt Analysis</p>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <main class="container mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- Dashboard Top Section -->
+        <section
+            class="mb-8 p-6 bg-gray-800 rounded-xl shadow-lg border border-gray-700 transition-all duration-300 hover:shadow-2xl">
+            <h2 class="text-xl font-semibold mb-4 text-gray-200">New Repository Analysis</h2>
+
+            <form id="analysisForm" class="flex flex-col md:flex-row gap-4 items-end">
+                <div class="w-full md:flex-1">
+                    <label for="repoUrls" class="block text-sm font-medium text-gray-400 mb-1">Git Repository URLs (one per line, up to 10)</label>
+                    <textarea id="repoUrls" name="repoUrls" required rows="4"
+                        placeholder="https://github.com/owner/repo-one.git&#10;https://github.com/owner/repo-two.git"
+                        class="w-full bg-gray-900 border border-gray-600 rounded-lg py-2 px-4 text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"></textarea>
+                    <p class="mt-1 text-xs text-gray-500">Paste one or more HTTPS, SSH, or Git repository URLs. Each repository runs as a separate analysis.</p>
+                </div>
+
+                <div class="w-full md:w-1/4">
+                    <label for="branch" class="block text-sm font-medium text-gray-400 mb-1">Branch</label>
+                    <input type="text" id="branch" name="branch" value="main"
+                        class="w-full bg-gray-900 border border-gray-600 rounded-lg py-2 px-4 text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                </div>
+
+                <div class="w-full md:w-auto">
+                    <button type="submit" id="analyzeBtn"
+                        class="w-full md:w-auto bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75">
+                        Start Analysis
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Status & Polling UI -->
+        <section id="statusSection"
+            class="hidden mb-8 p-6 bg-gray-800 rounded-xl shadow border border-gray-700 animate-fade-in-up">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-200">Analysis Status</h3>
+                    <p id="statusText" class="text-gray-400 mt-1">Pending...</p>
+                </div>
+                <div id="loader" class="h-8 w-8 animate-spin rounded-full border-4 border-gray-600 border-t-blue-500">
+                </div>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-700 rounded-full h-2.5 mt-4 overflow-hidden hidden" id="progressContainer">
+                <div id="progressBar" class="bg-blue-500 h-2.5 rounded-full" style="width: 10%"></div>
+            </div>
+            <ul id="batchStatusList" class="mt-4 space-y-2 text-sm text-gray-300" aria-live="polite"></ul>
+        </section>
+
+        <section id="historySection" class="mb-8 hidden">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-200">Recent Analyses</h3>
+            </div>
+            <p id="historyError" class="hidden mb-3 text-sm text-red-400" role="status"></p>
+            <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="comparisonSection" class="mb-8 hidden">
+            <div class="bg-gray-800 rounded-xl border border-gray-700 p-6">
+                <h3 class="text-lg font-semibold text-gray-200 mb-4">Compare Analyses</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">First analysis</label>
+                        <select id="comparisonA" class="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-gray-100"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Second analysis</label>
+                        <select id="comparisonB" class="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-gray-100"></select>
+                    </div>
+                    <button id="compareAnalysesBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg">Compare</button>
+                </div>
+                <div id="comparisonResult" class="mt-4 text-sm text-gray-300"></div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard Placeholder -->
+        <section id="resultsSection" class="hidden animate-fade-in-up">
+            <div class="mb-6 bg-gray-800 rounded-xl border border-gray-700 p-5">
+                <div class="flex flex-col md:flex-row justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-200">Scoring Weights</h3>
+                        <p class="text-sm text-gray-400">Configurable heuristics for static, repository, and semantic contributions.</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label class="block">
+                        <span class="text-sm text-gray-400">Static</span>
+                        <input id="weightStatic" type="number" min="0" step="1" value="35" class="mt-1 w-full bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                    </label>
+                    <label class="block">
+                        <span class="text-sm text-gray-400">Repository</span>
+                        <input id="weightRepo" type="number" min="0" step="1" value="35" class="mt-1 w-full bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                    </label>
+                    <label class="block">
+                        <span class="text-sm text-gray-400">Semantic</span>
+                        <input id="weightSemantic" type="number" min="0" step="1" value="30" class="mt-1 w-full bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                    </label>
+                </div>
+                <div class="mt-4 flex gap-3">
+                    <button id="applyWeightsBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 rounded-lg">Apply</button>
+                    <button id="resetWeightsBtn" class="bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-4 rounded-lg">Reset</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Summary Stats -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow border border-gray-700 flex flex-col justify-center">
+                    <h3 class="text-gray-400 text-sm uppercase tracking-wider mb-2">Files Analyzed</h3>
+                    <p id="statFiles" class="text-4xl font-bold text-gray-100">-</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl shadow border border-gray-700 flex flex-col justify-center">
+                    <h3 class="text-gray-400 text-sm uppercase tracking-wider mb-2">Spearman Rank Corr.</h3>
+                    <p id="statSpearman" class="text-4xl font-bold text-emerald-400">-</p>
+                </div>
+
+                <div
+                    class="bg-green-900/30 p-6 rounded-xl shadow border border-green-700/50 flex flex-col justify-center">
+                    <h3 class="text-green-400/80 text-sm uppercase tracking-wider mb-2">Top Shifted File</h3>
+                    <p id="statShifted" class="text-xl font-mono text-green-300 truncate">-</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div class="bg-gray-800 p-5 rounded-xl border border-gray-700">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-400 mb-2">Semantic analysis provenance</h3>
+                    <p id="semanticAnalysisSummary" class="text-sm text-gray-200">-</p>
+                </div>
+                <div class="bg-gray-800 p-5 rounded-xl border border-gray-700">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-400 mb-2">Historical bug-fix risk proxy</h3>
+                    <p id="riskProxySummary" class="text-sm text-gray-200">-</p>
+                    <p id="riskProxyCaveat" class="mt-2 text-xs text-amber-300"></p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="border-b border-gray-700 mb-6 flex justify-between items-center">
+                <nav class="-mb-px flex space-x-8">
+                    <button id="tabRanking"
+                        class="border-blue-500 text-blue-400 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                        Prioritized Ranking
+                    </button>
+                    <button id="tabShifts"
+                        class="border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                        Rank Shifts & Comparison
+                    </button>
+                </nav>
+                <div class="flex gap-2">
+                    <button id="exportCsvBtn"
+                        class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-1.5 px-4 rounded shadow transition-colors flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button id="exportPdfBtn"
+                        class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-1.5 px-4 rounded shadow transition-colors flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21h10a2 2 0 002-2V7.5L13.5 3H7a2 2 0 00-2 2v14a2 2 0 002 2zM13 3v5h5M9 12h6M9 16h6">
+                            </path>
+                        </svg>
+                        Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content: Chart -->
+            <div id="chartContainer" class="hidden bg-gray-800 shadow rounded-xl border border-gray-700 p-6 mb-6">
+                <h3 class="text-gray-200 font-semibold mb-4 text-center">Baseline vs Proposed Rank Comparison</h3>
+                <div class="relative h-80 w-full">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Points above the diagonal line indicate files that
+                    became a higher priority (moved closer to rank #1) after Context-Aware Analysis.</p>
+            </div>
+
+            <div class="mb-4 flex flex-col md:flex-row gap-3 items-center justify-between">
+                <input id="rankingSearch" type="text" placeholder="Search file path" class="w-full md:w-72 bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                <select id="riskFilter" class="bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                    <option value="all">All risk levels</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <select id="sortOrder" class="bg-gray-900 border border-gray-600 rounded-lg py-2 px-3 text-gray-100">
+                    <option value="rank">Sort by rank</option>
+                    <option value="score">Sort by score</option>
+                    <option value="complexity">Sort by complexity</option>
+                    <option value="churn">Sort by churn</option>
+                </select>
+            </div>
+
+            <!-- Tab Content: Data Table -->
+            <div id="tableContainer" class="bg-gray-800 shadow rounded-xl border border-gray-700 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-900/50">
+                            <tr>
+                                <th
+                                    class="py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-700">
+                                    Rank</th>
+                                <th
+                                    class="py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-700">
+                                    File</th>
+                                <th
+                                    class="py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-700">
+                                    Risk Level</th>
+                                <th
+                                    class="py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-700">
+                                    Priority Score</th>
+                                <th
+                                    class="py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-700">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingTableBody" class="divide-y divide-gray-700">
+                            <!-- JS injected rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="detailModal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-3xl bg-gray-800 border border-gray-700 rounded-xl shadow-2xl">
+            <div class="border-b border-gray-700 px-6 py-4 flex justify-between items-center">
+                <h3 id="detailTitle" class="text-xl font-semibold text-gray-100">File Details</h3>
+                <button id="closeDetailModal" class="text-gray-400 hover:text-white">Close</button>
+            </div>
+            <div id="detailBody" class="p-6 text-sm text-gray-300 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Javascript -->
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run requested backend checks",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"cd /d \"C:\\Users\\windows\\OneDrive\\Desktop\\project work\\td-prioritization-framework\\backend\" && node --check app/static/js/app.js && pytest -q tests/test_api_jobs.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

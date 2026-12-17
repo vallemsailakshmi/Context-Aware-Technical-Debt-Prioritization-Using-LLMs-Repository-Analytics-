@@ -1,0 +1,700 @@
+{
+  "evaluation": "chronological future-bug-fix holdout",
+  "cutoff_date_requested": "2023-01-01",
+  "follow_up_days": 365,
+  "history_commit_limit": 100,
+  "k": 10,
+  "live_github_issue_smoke_test": {
+    "verified_at": "2026-10-18",
+    "repository": "https://github.com/psf/requests.git",
+    "actual_commit_references": {
+      "src/requests/models.py": [
+        "#7502",
+        "#7433"
+      ],
+      "src/requests/adapters.py": [
+        "#7315"
+      ]
+    },
+    "unique_issues_retrieved": 3,
+    "files_with_mapped_context": 2,
+    "issues_with_discussion_excerpts": 3,
+    "api_warnings": [],
+    "credential_mode": "Unauthenticated public GitHub API"
+  },
+  "repositories": [
+    {
+      "repo_url": "https://github.com/psf/requests.git",
+      "cutoff_commit": "ec553c275fe915ab8c179a530907b564892d2922",
+      "cutoff_date": "2022-12-25T21:24:16-07:00",
+      "follow_up_days": 365,
+      "follow_up_end": "2023-12-25T21:24:16-07:00",
+      "history_commit_limit": 100,
+      "files_analyzed": 35,
+      "files_with_future_bug_fixes": 5,
+      "ranked_files": [
+        {
+          "file_path": "tests/test_requests.py",
+          "baseline_rank": 2,
+          "proposed_rank": 1,
+          "future_bug_fix_count": 5
+        },
+        {
+          "file_path": "requests/utils.py",
+          "baseline_rank": 3,
+          "proposed_rank": 2,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/models.py",
+          "baseline_rank": 4,
+          "proposed_rank": 3,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_utils.py",
+          "baseline_rank": 5,
+          "proposed_rank": 4,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_lowlevel.py",
+          "baseline_rank": 1,
+          "proposed_rank": 5,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/adapters.py",
+          "baseline_rank": 7,
+          "proposed_rank": 6,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "requests/sessions.py",
+          "baseline_rank": 8,
+          "proposed_rank": 7,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "requests/__init__.py",
+          "baseline_rank": 6,
+          "proposed_rank": 8,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/exceptions.py",
+          "baseline_rank": 21,
+          "proposed_rank": 9,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/testserver/server.py",
+          "baseline_rank": 16,
+          "proposed_rank": 10,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/cookies.py",
+          "baseline_rank": 13,
+          "proposed_rank": 11,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/auth.py",
+          "baseline_rank": 11,
+          "proposed_rank": 12,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_testserver.py",
+          "baseline_rank": 9,
+          "proposed_rank": 13,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "setup.py",
+          "baseline_rank": 20,
+          "proposed_rank": 14,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "requests/help.py",
+          "baseline_rank": 10,
+          "proposed_rank": 15,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/api.py",
+          "baseline_rank": 15,
+          "proposed_rank": 16,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "requests/status_codes.py",
+          "baseline_rank": 12,
+          "proposed_rank": 17,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_structures.py",
+          "baseline_rank": 14,
+          "proposed_rank": 18,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/conftest.py",
+          "baseline_rank": 24,
+          "proposed_rank": 19,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/hooks.py",
+          "baseline_rank": 17,
+          "proposed_rank": 20,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/utils.py",
+          "baseline_rank": 18,
+          "proposed_rank": 21,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/compat.py",
+          "baseline_rank": 27,
+          "proposed_rank": 22,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_help.py",
+          "baseline_rank": 19,
+          "proposed_rank": 23,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_hooks.py",
+          "baseline_rank": 22,
+          "proposed_rank": 24,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/structures.py",
+          "baseline_rank": 23,
+          "proposed_rank": 25,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/_internal_utils.py",
+          "baseline_rank": 25,
+          "proposed_rank": 26,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/compat.py",
+          "baseline_rank": 26,
+          "proposed_rank": 27,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/packages.py",
+          "baseline_rank": 28,
+          "proposed_rank": 28,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "docs/_themes/flask_theme_support.py",
+          "baseline_rank": 29,
+          "proposed_rank": 29,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_packages.py",
+          "baseline_rank": 30,
+          "proposed_rank": 30,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/__version__.py",
+          "baseline_rank": 32,
+          "proposed_rank": 31,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "docs/conf.py",
+          "baseline_rank": 31,
+          "proposed_rank": 32,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/testserver/__init__.py",
+          "baseline_rank": 35,
+          "proposed_rank": 33,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/__init__.py",
+          "baseline_rank": 34,
+          "proposed_rank": 34,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "requests/certs.py",
+          "baseline_rank": 33,
+          "proposed_rank": 35,
+          "future_bug_fix_count": 0
+        }
+      ],
+      "metrics": {
+        "label_source": "Files modified by keyword-classified bug-fix commits after the cutoff",
+        "evaluation_window": "Features at 2022-12-25T21:24:16-07:00; outcomes in the following 365 days",
+        "k": 10,
+        "labeled_file_count": 35,
+        "positive_file_count": 5,
+        "static_baseline": {
+          "precision_at_k": 0.3,
+          "recall_at_k": 0.6,
+          "ndcg_at_k": 0.6133
+        },
+        "proposed": {
+          "precision_at_k": 0.3,
+          "recall_at_k": 0.6,
+          "ndcg_at_k": 0.9618
+        },
+        "limitation": "Prospective chronological proxy, not expert-verified defect ground truth. Bug-fix labels use commit-message keywords. GitHub issue context is disabled to avoid using present-day issue data at a historical cutoff."
+      },
+      "semantic_analysis": {
+        "llm_analyzed_files": 0,
+        "heuristic_fallback_files": 35,
+        "provider_counts": {},
+        "model_counts": {}
+      }
+    },
+    {
+      "repo_url": "https://github.com/pallets/click.git",
+      "cutoff_commit": "5e75fe7f9c1b820d71f482599cd6996523332d06",
+      "cutoff_date": "2022-12-29T10:29:13-08:00",
+      "follow_up_days": 365,
+      "follow_up_end": "2023-12-29T10:29:13-08:00",
+      "history_commit_limit": 100,
+      "files_analyzed": 63,
+      "files_with_future_bug_fixes": 13,
+      "ranked_files": [
+        {
+          "file_path": "src/click/core.py",
+          "baseline_rank": 5,
+          "proposed_rank": 1,
+          "future_bug_fix_count": 6
+        },
+        {
+          "file_path": "src/click/types.py",
+          "baseline_rank": 10,
+          "proposed_rank": 2,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "src/click/decorators.py",
+          "baseline_rank": 26,
+          "proposed_rank": 3,
+          "future_bug_fix_count": 5
+        },
+        {
+          "file_path": "src/click/termui.py",
+          "baseline_rank": 7,
+          "proposed_rank": 4,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_testing.py",
+          "baseline_rank": 1,
+          "proposed_rank": 5,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_basic.py",
+          "baseline_rank": 2,
+          "proposed_rank": 6,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_options.py",
+          "baseline_rank": 3,
+          "proposed_rank": 7,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_utils.py",
+          "baseline_rank": 9,
+          "proposed_rank": 8,
+          "future_bug_fix_count": 2
+        },
+        {
+          "file_path": "tests/test_commands.py",
+          "baseline_rank": 13,
+          "proposed_rank": 9,
+          "future_bug_fix_count": 4
+        },
+        {
+          "file_path": "src/click/_termui_impl.py",
+          "baseline_rank": 8,
+          "proposed_rank": 10,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_context.py",
+          "baseline_rank": 4,
+          "proposed_rank": 11,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_info_dict.py",
+          "baseline_rank": 25,
+          "proposed_rank": 12,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_shell_completion.py",
+          "baseline_rank": 15,
+          "proposed_rank": 13,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "src/click/shell_completion.py",
+          "baseline_rank": 23,
+          "proposed_rank": 14,
+          "future_bug_fix_count": 7
+        },
+        {
+          "file_path": "tests/test_termui.py",
+          "baseline_rank": 17,
+          "proposed_rank": 15,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/_compat.py",
+          "baseline_rank": 16,
+          "proposed_rank": 16,
+          "future_bug_fix_count": 3
+        },
+        {
+          "file_path": "src/click/utils.py",
+          "baseline_rank": 29,
+          "proposed_rank": 17,
+          "future_bug_fix_count": 2
+        },
+        {
+          "file_path": "tests/test_formatting.py",
+          "baseline_rank": 6,
+          "proposed_rank": 18,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_arguments.py",
+          "baseline_rank": 12,
+          "proposed_rank": 19,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/parser.py",
+          "baseline_rank": 14,
+          "proposed_rank": 20,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_chain.py",
+          "baseline_rank": 11,
+          "proposed_rank": 21,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/exceptions.py",
+          "baseline_rank": 22,
+          "proposed_rank": 22,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "examples/imagepipe/imagepipe.py",
+          "baseline_rank": 18,
+          "proposed_rank": 23,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/testing.py",
+          "baseline_rank": 30,
+          "proposed_rank": 24,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/termui/termui.py",
+          "baseline_rank": 21,
+          "proposed_rank": 25,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_defaults.py",
+          "baseline_rank": 19,
+          "proposed_rank": 26,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_custom_classes.py",
+          "baseline_rank": 27,
+          "proposed_rank": 27,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/formatting.py",
+          "baseline_rank": 28,
+          "proposed_rank": 28,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_imports.py",
+          "baseline_rank": 20,
+          "proposed_rank": 29,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_types.py",
+          "baseline_rank": 32,
+          "proposed_rank": 30,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "tests/test_command_decorators.py",
+          "baseline_rank": 24,
+          "proposed_rank": 31,
+          "future_bug_fix_count": 3
+        },
+        {
+          "file_path": "src/click/_winconsole.py",
+          "baseline_rank": 34,
+          "proposed_rank": 32,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/repo/repo.py",
+          "baseline_rank": 35,
+          "proposed_rank": 33,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/validation/validation.py",
+          "baseline_rank": 31,
+          "proposed_rank": 34,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_parser.py",
+          "baseline_rank": 42,
+          "proposed_rank": 35,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/complex/complex/cli.py",
+          "baseline_rank": 37,
+          "proposed_rank": 36,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/_textwrap.py",
+          "baseline_rank": 38,
+          "proposed_rank": 37,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/inout/inout.py",
+          "baseline_rank": 33,
+          "proposed_rank": 38,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/aliases/aliases.py",
+          "baseline_rank": 39,
+          "proposed_rank": 39,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_normalization.py",
+          "baseline_rank": 40,
+          "proposed_rank": 40,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/globals.py",
+          "baseline_rank": 41,
+          "proposed_rank": 41,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/colors/colors.py",
+          "baseline_rank": 36,
+          "proposed_rank": 42,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/complex/complex/commands/cmd_init.py",
+          "baseline_rank": 43,
+          "proposed_rank": 43,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/completion/completion.py",
+          "baseline_rank": 44,
+          "proposed_rank": 44,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/naval/naval.py",
+          "baseline_rank": 45,
+          "proposed_rank": 45,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/test_compat.py",
+          "baseline_rank": 46,
+          "proposed_rank": 46,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "tests/conftest.py",
+          "baseline_rank": 47,
+          "proposed_rank": 47,
+          "future_bug_fix_count": 1
+        },
+        {
+          "file_path": "examples/complex/complex/commands/cmd_status.py",
+          "baseline_rank": 48,
+          "proposed_rank": 48,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "src/click/__init__.py",
+          "baseline_rank": 63,
+          "proposed_rank": 49,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "docs/conf.py",
+          "baseline_rank": 49,
+          "proposed_rank": 50,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/aliases/setup.py",
+          "baseline_rank": 50,
+          "proposed_rank": 51,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/colors/setup.py",
+          "baseline_rank": 51,
+          "proposed_rank": 52,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/completion/setup.py",
+          "baseline_rank": 52,
+          "proposed_rank": 53,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/complex/complex/__init__.py",
+          "baseline_rank": 53,
+          "proposed_rank": 54,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/complex/complex/commands/__init__.py",
+          "baseline_rank": 54,
+          "proposed_rank": 55,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/complex/setup.py",
+          "baseline_rank": 55,
+          "proposed_rank": 56,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/imagepipe/setup.py",
+          "baseline_rank": 56,
+          "proposed_rank": 57,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/inout/setup.py",
+          "baseline_rank": 57,
+          "proposed_rank": 58,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/naval/setup.py",
+          "baseline_rank": 58,
+          "proposed_rank": 59,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/repo/setup.py",
+          "baseline_rank": 59,
+          "proposed_rank": 60,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/termui/setup.py",
+          "baseline_rank": 60,
+          "proposed_rank": 61,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "examples/validation/setup.py",
+          "baseline_rank": 61,
+          "proposed_rank": 62,
+          "future_bug_fix_count": 0
+        },
+        {
+          "file_path": "setup.py",
+          "baseline_rank": 62,
+          "proposed_rank": 63,
+          "future_bug_fix_count": 0
+        }
+      ],
+      "metrics": {
+        "label_source": "Files modified by keyword-classified bug-fix commits after the cutoff",
+        "evaluation_window": "Features at 2022-12-29T10:29:13-08:00; outcomes in the following 365 days",
+        "k": 10,
+        "labeled_file_count": 63,
+        "positive_file_count": 13,
+        "static_baseline": {
+          "precision_at_k": 0.3,
+          "recall_at_k": 0.2308,
+          "ndcg_at_k": 0.1301
+        },
+        "proposed": {
+          "precision_at_k": 0.5,
+          "recall_at_k": 0.3846,
+          "ndcg_at_k": 0.4306
+        },
+        "limitation": "Prospective chronological proxy, not expert-verified defect ground truth. Bug-fix labels use commit-message keywords. GitHub issue context is disabled to avoid using present-day issue data at a historical cutoff."
+      },
+      "semantic_analysis": {
+        "llm_analyzed_files": 0,
+        "heuristic_fallback_files": 63,
+        "provider_counts": {},
+        "model_counts": {}
+      }
+    }
+  ],
+  "macro_average": {
+    "static_baseline": {
+      "precision_at_k": 0.3,
+      "recall_at_k": 0.4154,
+      "ndcg_at_k": 0.3717
+    },
+    "proposed": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.4923,
+      "ndcg_at_k": 0.6962
+    }
+  },
+  "interpretation": "Exploratory prospective proxy only; future bug-fix files are inferred from commit-message keywords, not expert-verified ground truth. Historical GitHub issue context is excluded to prevent temporal leakage. All 98 semantic assessments used heuristic fallback because no LLM provider credentials were configured."
+}
